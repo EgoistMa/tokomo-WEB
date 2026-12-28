@@ -27,6 +27,7 @@ const AuthPage: React.FC = () => {
   const [securityQuestion, setSecurityQuestion] = useState('');
   const [securityAnswer, setSecurityAnswer] = useState('');
   const [inviteCode, setInviteCode] = useState('');
+  const [applyCode, setApplyCode] = useState('');
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
@@ -69,7 +70,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
       const response = await fetch(`${API_BASE_URL}/user/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password, securityQuestion, securityAnswer, inviteCode }),
+        body: JSON.stringify({ username, password, securityQuestion, securityAnswer, inviteCode, applyCode }),
       });
 
       const data = await response.json();
@@ -305,6 +306,18 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
                     onChange={(e) => setInviteCode(e.target.value)}
                     disabled={isLoading}
                   />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="apply-code">注册申请码 <span className="text-red-500">*</span></Label>
+                  <Input
+                    id="apply-code"
+                    placeholder="请输入注册申请码"
+                    value={applyCode}
+                    onChange={(e) => setApplyCode(e.target.value)}
+                    required
+                    disabled={isLoading}
+                  />
+                  <p className="text-xs text-muted-foreground">申请码由管理员发放，一次使用后作废</p>
                 </div>
               </>
             )}

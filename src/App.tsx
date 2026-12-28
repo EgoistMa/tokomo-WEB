@@ -14,6 +14,7 @@ import AdminConfigPage from './pages/admin/config/index';
 import AdminPaymentCodePage from './pages/admin/paymentCode/index';
 import AdminVipCodePage from './pages/admin/vipCode/index';
 import AdminGroupsPage from './pages/admin/groups/index';
+import AdminApplyCodePage from './pages/admin/applyCode/index';
 import { Toaster } from '@/components/ui/sonner';
 import { AuthProvider } from '@/lib/auth';
 
@@ -36,6 +37,7 @@ function App() {
             <Route path="config" element={<AdminConfigPage />} />
             <Route path="paymentCode" element={<AdminPaymentCodePage />} />
             <Route path="vipCode" element={<AdminVipCodePage />} />
+            <Route path="applyCode" element={<AdminApplyCodePage />} />
             <Route path="groups" element={<AdminGroupsPage />} />
           </Route>
           <Route path="/auth" element={<AuthPage />} />

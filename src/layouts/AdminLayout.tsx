@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Outlet, useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { Card } from '@/components/ui/card';
-import { Settings, Gamepad2, Ticket, LayoutDashboard, Users, UsersRound, Crown } from 'lucide-react';
+import { Settings, Gamepad2, Ticket, LayoutDashboard, Users, UsersRound, Crown, Key } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const AdminLayout: React.FC = () => {
@@ -55,6 +55,11 @@ const AdminLayout: React.FC = () => {
       path: '/admin/vipCode',
       icon: Crown,
       label: 'VIP码管理',
+    },
+    {
+      path: '/admin/applyCode',
+      icon: Key,
+      label: '申请码管理',
     },
     {
       path: '/admin/groups',

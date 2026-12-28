@@ -17,6 +17,7 @@ export interface RegisterRequest {
   securityQuestion: string;
   securityAnswer: string;
   inviteCode?: string;
+  applyCode?: string;
 }
 
 export interface RegisterResponse {
@@ -429,4 +430,45 @@ export interface ImportVipCodesResponse {
   imported: number;
   failed: number;
   errors: string[];
+}
+
+// Apply Code Types
+export interface ApplyCode {
+  id: number;
+  code: string;
+  used: number;
+  used_at: string | null;
+  used_by: number | null;
+  created_at: string;
+}
+
+export interface ApplyCodesResponse {
+  codes: ApplyCode[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+export interface CreateApplyCodeRequest {
+  code?: string;
+}
+
+export interface CreateApplyCodeResponse {
+  message: string;
+  code: string;
+}
+
+export interface BatchCreateApplyCodeRequest {
+  count: number;
+  prefix?: string;
+}
+
+export interface BatchCreateApplyCodeResponse {
+  message: string;
+  created: number;
+  failed: number;
+  codes: string[];
 }
