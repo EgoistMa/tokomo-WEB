@@ -17,7 +17,7 @@ export default defineConfig({
   define: {
     // Fallback so builds without a .env file still point at the real backend
     'import.meta.env.VITE_API_BASE_URL': JSON.stringify(
-      process.env.VITE_API_BASE_URL ?? 'https://devapi.tokomoapp.org/api'
+      process.env.VITE_API_BASE_URL ?? 'https://api.tokomoapp.org/api'
     ),
   },
 })

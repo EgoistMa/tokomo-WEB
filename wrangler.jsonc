@@ -12,7 +12,7 @@
 		"not_found_handling": "single-page-application"
 	},
 	"vars": {
-		"API_BASE_URL": "https://devapi.tokomoapp.org/api"
+		"API_BASE_URL": "https://api.tokomoapp.org/api"
 	},
 	"observability": {
 		"enabled": true
